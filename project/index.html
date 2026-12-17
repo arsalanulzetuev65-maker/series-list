@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СериалТрекер — список сериалов</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top">Сериал<span>Трекер</span></a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#top">Главная</a>
+        <a href="#add">Добавить</a>
+        <a href="#list">Сериалы</a>
+        <a href="#stats">Статистика</a>
+      </nav>
+      <input type="search" id="search" class="search-input" placeholder="Поиск по названию..." aria-label="Поиск по названию">
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <h1>Мой список сериалов</h1>
+        <p class="hero-sub">Отмечайте просмотренное, ставьте оценки и следите за статистикой</p>
+      </div>
+    </section>
+
+    <section class="stats-section container" id="stats" aria-label="Статистика">
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-value" id="stat-total">0</span><span class="stat-label">Всего</span></div>
+        <div class="stat-card"><span class="stat-value" id="stat-watched">0</span><span class="stat-label">Просмотрено</span></div>
+        <div class="stat-card"><span class="stat-value" id="stat-planned">0</span><span class="stat-label">В планах</span></div>
+        <div class="stat-card"><span class="stat-value" id="stat-rating">—</span><span class="stat-label">Средний балл</span></div>
+      </div>
+    </section>
+
+    <section class="add-section container" id="add" aria-label="Добавление сериала">
+      <h2>Добавить сериал</h2>
+      <form id="add-form" class="add-form" autocomplete="off">
+        <input type="text" id="input-title" placeholder="Название сериала" maxlength="80" required>
+        <input type="text" id="input-genre" placeholder="Жанр (необязательно)" maxlength="30">
+        <div class="form-stars" id="form-stars" role="radiogroup" aria-label="Оценка">
+          <button type="button" class="star-btn" data-value="1">☆</button>
+          <button type="button" class="star-btn" data-value="2">☆</button>
+          <button type="button" class="star-btn" data-value="3">☆</button>
+          <button type="button" class="star-btn" data-value="4">☆</button>
+          <button type="button" class="star-btn" data-value="5">☆</button>
+        </div>
+        <button type="submit" class="btn btn-primary">Добавить</button>
+      </form>
+    </section>
+
+    <section class="list-section container" id="list" aria-label="Список сериалов">
+      <div class="toolbar">
+        <div class="filters" id="status-filters">
+          <button class="chip active" data-filter="all">Все</button>
+          <button class="chip" data-filter="planned">Планирую</button>
+          <button class="chip" data-filter="watched">Просмотрено</button>
+        </div>
+        <div class="toolbar-right">
+          <select id="genre-filter" aria-label="Фильтр по жанру">
+            <option value="all">Все жанры</option>
+          </select>
+          <label class="sort-label" for="sort-select">Сортировка:</label>
+          <select id="sort-select" aria-label="Сортировка">
+            <option value="added">По добавлению</option>
+            <option value="title">По алфавиту</option>
+            <option value="year">По году</option>
+            <option value="rating">По рейтингу</option>
+          </select>
+        </div>
+      </div>
+      <div class="cards-grid" id="cards"></div>
+      <p class="empty-note" id="empty-note" hidden>Ничего не найдено — измените фильтры или поиск.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>СериалТрекер — учебный проект по веб-разработке. Данные хранятся локально в вашем браузере.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
